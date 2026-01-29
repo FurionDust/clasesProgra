@@ -1,0 +1,37 @@
+  server:
+    port: 8090
+  spring:
+
+    application:
+      name: app-customers
+
+    datasource:
+      url: jdbc:postgresql://localhost:5432/books-db
+      username: postgres
+      password: Kira15012018
+
+
+    cloud:
+      consul:
+        host: localhost
+        port: 8500
+        discovery:
+          health-check-path: /actuator/health
+          health-check-interval: 10s
+          tags:
+            - framework*springboot-4.0.1
+            - traefik.enable=true
+            - traefik.http.routers.customers.rule=PathPrefix(`/app-customers`)
+            - traefik.http.middlewares.customers-stripprefix.stripprefix.prefixes=/app-customers
+            - traefik.http.routers.customers.middlewares=customers-stripprefix
+
+    management:
+      endpoints:
+        web:
+          exposure:
+            include: health,info,metrics,prometheus
+      endpoint:
+        health:
+          show-details: always
+          probes:
+            enabled: true

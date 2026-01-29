@@ -1,0 +1,13 @@
+#docker build -f src/main/docker/Dockerfile -t app-authors .
+
+FROM eclipse-temurin:21.0.9_10-jre-alpine-3.23
+
+ENV LANGUAGE='en_US:en'
+
+RUN mkdir /app
+WORKDIR /app
+
+COPY ./build/libs/app-customers.jar ./app-customers.jar
+
+
+CMD ["java", "-jar", "app-customers.jar"]

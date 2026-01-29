@@ -1,0 +1,37 @@
+server:
+  port: 9090
+spring:
+
+  application:
+    name: app-recommend
+
+  ai:
+    openai:
+      api-key: asdadas
+      base-url: http://localhost:8080
+      chat:
+        options:
+          model: llama-3.2-1b-instruct-q8_0.gguf
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        health-check-path: /actuator/health
+        health-check-interval: 10s
+        tags:
+          - framework*springboot-4.0.1
+          - traefik.enable=true
+          - traefik.http.routers.recommend.rule=PathPrefix(`/app-recommend`)
+          - traefik.http.middlewares.recommend-stripprefix.stripprefix.prefixes=/app-recommend
+          - traefik.http.routers.recommend.middlewares=recommend-stripprefix
+    management:
+        endpoints:
+            web:
+            exposure:
+                include: health,info,metrics,prometheus
+        endpoint:
+            health:
+            show-details: always
+            probes:
+                enabled: true
